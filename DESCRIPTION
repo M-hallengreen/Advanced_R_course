@@ -8,6 +8,7 @@ BugReports: https://github.com/M-hallengreen/Advanced_R_course/issues
 Imports: 
     fs,
     here,
+    tarchetypes,
     targets
 Suggests: 
     styler,
