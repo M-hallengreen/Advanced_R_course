@@ -1,4 +1,4 @@
-|> Package: Advanced_R_course
+Package: Advanced_R_course
 Title: Analysis Project for Advanced_R_course
 Type: Project
 Version: 0.0.1
@@ -8,3 +8,6 @@ BugReports: https://github.com/M-hallengreen/Advanced_R_course/issues
 Imports: 
     fs,
     here
+Suggests: 
+    styler,
+    usethis
