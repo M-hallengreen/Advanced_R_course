@@ -85,6 +85,8 @@ transformed_data <- subsetted_data |>
   )
 ```
 
+
+## Model function
 ```{r}
 fitted_model <- glm(
   formula = model,
@@ -97,4 +99,42 @@ fitted_model |>
   mutate(
     model = deparse(model, width.cutoff = 200), .before = everything()
   )
+
+# New new model should look like this
+
+targets::tar_read(cv_risk) |>
+  fit_model(outcome_death ~ score2_10y)
+
+#' linear model function
+#'
+#' @param data
+#'
+#' @returns linear models
+#'
+
+fit_model <- function(data, model) {
+  subsetted_data <- data |>
+    dplyr::select(all.vars(model))
+
+  transformed_data <- subsetted_data |>
+    dplyr::mutate(
+      dplyr::across(where(is.numeric), \(x) as.vector(scale(x)))
+    )
+  fitted_model <- glm(
+    formula = model,
+    data = transformed_data,
+    family = binomial(link = logit)
+  )
+
+  fitted_model |>
+    broom::tidy(exponentiate = TRUE) |>
+    mutate(
+      model = deparse(model, width.cutoff = 200), .before = everything()
+    )
+}
+```
+
+
+
+```{r}
 ```
