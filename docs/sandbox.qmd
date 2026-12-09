@@ -100,10 +100,6 @@ fitted_model |>
     model = deparse(model, width.cutoff = 200), .before = everything()
   )
 
-# New new model should look like this
-
-targets::tar_read(cv_risk) |>
-  fit_model(outcome_death ~ score2_10y)
 
 #' linear model function
 #'
@@ -132,6 +128,10 @@ fit_model <- function(data, model) {
       model = deparse(model, width.cutoff = 200), .before = everything()
     )
 }
+
+# targets::tar_read(cv_risk) |>
+#   fit_model(outcome_death ~ score2_10y)
+# Test for at se at funktionen virker.
 ```
 
 

@@ -29,3 +29,32 @@ create_plot_counts <- function(data) {
 }
 
 create_plot_counts(targets::tar_read(cv_risk))
+
+
+#' linear model function
+#'
+#' @param data
+#'
+#' @returns linear models
+#'
+
+fit_model <- function(data, model) {
+  subsetted_data <- data |>
+    dplyr::select(all.vars(model))
+
+  transformed_data <- subsetted_data |>
+    dplyr::mutate(
+      dplyr::across(where(is.numeric), \(x) as.vector(scale(x)))
+    )
+  fitted_model <- glm(
+    formula = model,
+    data = transformed_data,
+    family = binomial(link = logit)
+  )
+
+  fitted_model |>
+    broom::tidy(exponentiate = TRUE) |>
+    mutate(
+      model = deparse(model, width.cutoff = 200), .before = everything()
+    )
+}
