@@ -79,8 +79,10 @@ fit_all_models <- function(data) {
     purrr::map(\(model) fit_model(data, model)) |>
     purrr::list_rbind() |>
     dplyr::mutate(
-      outcome = stringr::word(model, 1),
-      predictor = stringr::word(model, 3),
-      .before = tidyselect::everything()
-    )
+    outcome = stringr::word(model, 1),
+    predictor = stringr::word(model, 3),
+    .before = tidyselect::everything()
+  ) |>
+  dplyr::filter(stringr::str_detect(term, predictor)) |>
+  dplyr::select(-c(term, statistic, p.value))
 }
